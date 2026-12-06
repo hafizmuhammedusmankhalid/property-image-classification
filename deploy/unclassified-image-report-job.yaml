@@ -1,0 +1,42 @@
+---
+# One-shot Kubernetes Job: report images the room classifier could not label
+#
+# Credentials come from the cluster secret store, never from the image.
+# Replace <registry> and <image-tag> before applying.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: unclassified-image-report
+  namespace: data-platform
+spec:
+  completions: 1
+  parallelism: 1
+  backoffLimit: 1
+  template:
+    metadata:
+      name: unclassified-image-report
+    spec:
+      restartPolicy: Never
+      serviceAccountName: data-platform-service-account
+      containers:
+        - name: unclassified-image-report
+          image: "<registry>/scripts:<image-tag>"
+          imagePullPolicy: Always
+          command: ["python", "src/reporting/report_unclassified_images.py"]
+          env:
+            - name: MYSQL_URI
+              valueFrom:
+                secretKeyRef:
+                  name: data-platform-mysql
+                  key: MYSQL_URI
+            - name: MONGO_URI
+              valueFrom:
+                secretKeyRef:
+                  name: data-platform-mongo
+                  key: MONGO_URI
+          resources:
+            requests:
+              cpu: "1"
+              memory: 2Gi
+            limits:
+              memory: 4Gi

@@ -1,0 +1,11 @@
+ImageHash
+Pillow
+PyMySQL
+SQLAlchemy
+boto3
+mysql-connector-python
+numpy
+pandas
+requests
+torch
+torchvision

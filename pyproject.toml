@@ -1,0 +1,12 @@
+# Formatting is enforced, not left to taste: every file in every project is
+# formatted by black and has its imports ordered by isort, so a reviewer sees
+# one consistent style rather than four years of changing habits.
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]
+
+[tool.isort]
+profile = "black"
+line_length = 88
+known_first_party = ["utils", "common", "config"]
